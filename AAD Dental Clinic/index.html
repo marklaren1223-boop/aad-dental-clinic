@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAD Dental Clinic — Book Your Treatment</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="main-navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="nav-brand" onclick="openHomeView(); return false;">
+        <img src="images/aad-logo.jpg" alt="AAD Dental Clinic Logo" class="nav-logo-img" />
+        <span>AAD Dental Clinic</span>
+      </a>
+
+      <div class="nav-actions" id="patientNavLinks">
+        <button type="button" class="btn btn-primary btn-sm" id="navHomeBtn" onclick="openHomeView()">
+          Home
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="navServicesBtn" onclick="openServicesView()">
+          Services
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="navContactBtn" onclick="openContactView()">
+          Contacts
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="navAboutBtn" onclick="openAboutView()">
+          About Us
+        </button>
+        <button type="button" class="btn btn-mauve btn-sm hidden" id="navPatientDashboardBtn" onclick="openPatientDashboard()">
+          My Dashboard
+        </button>
+        <button
+          type="button"
+          class="user-profile-btn"
+          id="navUserProfileBtn"
+          onclick="handleUserIconClick()"
+          title="Account Sign In / Sign Up"
+          aria-label="Account Sign In or Sign Up"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE VIEW -->
+  <section id="homePageView" class="home-welcome-section">
+    <div class="home-welcome-overlay"></div>
+    <div class="container home-welcome-container">
+      <div class="home-welcome-content">
+        <div class="brand-logo-wrap">
+          <img src="images/aad-logo.jpg" alt="AAD Dental Clinic Logo" class="hero-logo-img" />
+          <span class="brand-sub">DENTAL CLINIC</span>
+        </div>
+
+        <h1>WELCOME TO<br>AAD DENTAL CLINIC</h1>
+        <p>
+          Dedicated to providing gentle, modern, and reliable dental care for you and your family.
+          Experience comfortable treatments tailored to keep your smile healthy and bright.
+        </p>
+        <p class="booking-rule-banner">
+          Advance booking required: Sign in to your patient account first; appointments must be booked at least 1 day in advance (closed on Sundays).
+        </p>
+
+        <!-- Centered Action Button -->
+        <div class="home-cta-center">
+          <button type="button" class="btn btn-primary" onclick="openServicesView()">
+            EXPLORE SERVICES &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO SECTION (SHOWN ON SERVICES VIEW) -->
+  <header class="hero hidden" id="heroSection">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="brand-logo-wrap">
+        <img src="images/aad-logo.jpg" alt="AAD Dental Clinic Logo" class="hero-logo-img" />
+        <span class="brand-sub">DENTAL CLINIC</span>
+      </div>
+
+      <h1>BOOK YOUR PREFERRED<br>TREATMENT TODAY</h1>
+      <p>
+        Sign in to your patient account, choose your service, select an available schedule at least 1 day ahead,<br>
+        and submit your booking request in just a few simple steps.
+      </p>
+    </div>
+  </header>
+
+  <!-- MAIN CATALOG VIEW (8 CATEGORIES) -->
+  <main id="services" class="services-section hidden">
+    <div class="container">
+      <div class="services-grid" id="servicesGrid">
+        <!-- Populated by script.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- CONTACT PAGE VIEW -->
+  <section id="contactPageView" class="contact-section hidden" aria-live="polite">
+    <div class="container">
+      <div class="category-topbar">
+        <button type="button" class="btn btn-neutral" onclick="openHomeView()">
+          &larr; Back to Home
+        </button>
+        <span class="badge-mauve">CONTACT &amp; CLINIC INFO</span>
+      </div>
+
+      <div class="contact-block">
+        <h2 class="contact-heading">Other Ways to Reach Us</h2>
+        <div class="contact-cards-grid">
+          <div class="contact-card">
+            <div class="contact-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Call Us</h3>
+            <p class="contact-highlight">
+              <a href="tel:+639185782346" class="contact-link">+63 918 578 2346</a>
+            </p>
+            <p class="contact-sub">Direct phone line for appointments &amp; inquiries</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <h3>Email Us</h3>
+            <p class="contact-highlight">
+              <a href="mailto:naioby_2007@yahoo.com.ph" class="contact-link">naioby_2007@yahoo.com.ph</a>
+            </p>
+            <p class="contact-sub">Send us your questions or dental records</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Live Chat</h3>
+            <p class="contact-highlight">Available on our Facebook page</p>
+            <p class="contact-sub" style="margin-bottom: 14px;">Mon–Sat: 9:00 AM – 5:00 PM</p>
+            <a
+              href="https://www.facebook.com/AADdentalclinic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm"
+            >
+              Message on Facebook &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h2 class="contact-heading">Follow Us on Social Media</h2>
+        <div class="social-cards-grid">
+          <a
+            href="https://www.facebook.com/AADdentalclinic"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card social-card-link"
+          >
+            <img
+              src="images/aad-fbpage.jpg"
+              alt="AAD Dental Clinic Facebook Page"
+              class="fb-page-logo-img"
+              id="fbPageLogoImg"
+            />
+            <h3>Facebook</h3>
+            <p class="contact-highlight">AAD Dental Clinic</p>
+            <p class="contact-sub" style="margin-bottom: 14px;">facebook.com/AADdentalclinic</p>
+            <span class="btn btn-primary btn-sm">Visit Facebook Page &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h2 class="contact-heading">Office Hours</h2>
+        <div class="hours-cards-grid">
+          <div class="contact-card">
+            <div class="contact-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Monday - Saturday</h3>
+            <p class="contact-highlight">9:00 AM - 5:00 PM</p>
+            <p class="contact-sub">45-minute appointment intervals &bull; Advance booking (1+ day prior) &bull; Closed Sundays</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US PAGE VIEW -->
+  <section id="aboutUsView" class="about-us-view hidden" aria-live="polite">
+    <div class="container">
+      <div class="category-topbar">
+        <button type="button" class="btn btn-neutral" onclick="openHomeView()">
+          &larr; Back to Home
+        </button>
+        <span class="badge-mauve">ABOUT US</span>
+      </div>
+
+      <div class="about-us-header">
+        <h2 class="about-us-main-title">About AAD Dental Clinic</h2>
+      </div>
+
+      <div class="about-us-grid">
+        <div class="about-card">
+          <h3>Who We Are</h3>
+          <p>
+            We are a dental clinic dedicated to providing quality dental care in a comfortable, friendly, and welcoming environment. Our goal is to help every patient achieve and maintain a healthy smile through proper dental care and professional services.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Our Mission</h3>
+          <p>
+            To provide accessible, reliable, and quality dental services while ensuring every patient receives proper attention and care.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Our Vision</h3>
+          <p>
+            To become a trusted dental care provider known for excellent service, patient satisfaction, and healthy smiles in the community.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>Why Choose Us?</h3>
+          <ul class="about-checklist">
+            <li>Patient-centered dental care</li>
+            <li>Friendly and accommodating staff</li>
+            <li>Professional dental consultations</li>
+            <li>Convenient online appointment scheduling</li>
+            <li>Comfortable and welcoming clinic environment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUB-SERVICES PAGE VIEW -->
+  <section id="categoryPageView" class="category-page hidden" aria-live="polite">
+    <div class="container">
+      <div class="category-topbar">
+        <button type="button" class="btn btn-neutral" onclick="openServicesView()">
+          &larr; Back to All Services
+        </button>
+        <span class="badge-mauve" id="categoryCountBadge">0 Services</span>
+      </div>
+
+      <div class="category-header">
+        <span class="category-number-tag" id="categoryNumberTag">02</span>
+        <div>
+          <h2 class="category-title" id="categoryPageTitle">Category Title</h2>
+          <p class="category-subtitle" id="categoryPageDesc">Select a dental procedure below to proceed with your appointment schedule.</p>
+        </div>
+      </div>
+
+      <div class="subservices-list" id="subservicesList">
+        <!-- Populated by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PATIENT PORTAL DASHBOARD (NO EMOJIS — CLEAN CLINICAL SVG ICONS)
+       ========================================================= -->
+  <section id="patientDashboardView" class="admin-section hidden" aria-live="polite">
+    <div class="container admin-layout">
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand-box">
+          <span class="badge-mauve">PATIENT PORTAL</span>
+          <div class="sidebar-user-name" id="patientDashUserLabel">Patient Name</div>
+          <div class="table-sub-text" id="patientDashEmailLabel">patient@gmail.com</div>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Patient Navigation">
+          <button type="button" class="sidebar-item active" id="pSideDashboardBtn" onclick="switchPatientSection('dashboard')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            </span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideBookBtn" onclick="switchPatientSection('book')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+            </span>
+            <span>Book an Appointment</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideAppointmentsBtn" onclick="switchPatientSection('appointments')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span>My Appointments</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideRecordsBtn" onclick="switchPatientSection('records')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <span>My Dental Records</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideBillingBtn" onclick="switchPatientSection('billing')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            <span>Billing &amp; Payments</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideNotificationsBtn" onclick="switchPatientSection('notifications')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span>Notifications <span class="nav-count-pill hidden" id="pNotifUnreadBadge">0</span></span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideProfileBtn" onclick="switchPatientSection('profile')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span>My Profile</span>
+          </button>
+          <button type="button" class="sidebar-item" id="pSideSettingsBtn" onclick="switchPatientSection('settings')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer-actions">
+          <button type="button" class="btn btn-outline btn-sm btn-block" style="margin-top: 0;" onclick="openHomeView()">
+            &larr; Clinic Website
+          </button>
+          <button type="button" class="btn btn-neutral btn-sm btn-block" style="margin-top: 8px;" onclick="logoutPatient('You have signed out of your patient account.')">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main-content">
+        <div class="admin-header-bar">
+          <div>
+            <span class="badge-mauve">PATIENT ACCOUNT</span>
+            <h2 class="admin-title" id="patientSectionHeading">Dashboard</h2>
+            <p class="admin-subtitle" id="patientSectionSubheading">Manage your dental appointments, treatment records, billing, and profile.</p>
+          </div>
+        </div>
+
+        <!-- 1. PATIENT DASHBOARD OVERVIEW -->
+        <div id="patientDashOverviewSection">
+          <div class="admin-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Upcoming Appointments</span>
+              <strong class="stat-value stat-blue" id="pStatUpcoming">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Completed Treatments</span>
+              <strong class="stat-value stat-green" id="pStatCompleted">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Outstanding Balance / Fees</span>
+              <strong class="stat-value stat-mauve" id="pStatBalance">₱0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Unread Notifications</span>
+              <strong class="stat-value stat-indigo" id="pStatNotifications">0</strong>
+            </div>
+          </div>
+
+          <div class="info-card" style="margin-bottom: 18px;">
+            <div class="summary-header-row" style="margin-bottom: 10px;">
+              <h3>Next Scheduled Appointment</h3>
+              <button type="button" class="btn btn-primary btn-xs" onclick="switchPatientSection('book')">
+                + Book an Appointment
+              </button>
+            </div>
+            <div id="patientNextAppointmentBox">
+              <p class="table-sub-text">No upcoming appointments scheduled.</p>
+            </div>
+          </div>
+
+          <div class="policy-info-box">
+            <strong>Cancellation Policy:</strong>
+            If you cancel an appointment, a cancellation fee of <strong id="pPolicyFeeText">₱500</strong> will apply to your account.
+            If Dr. Ardeen Oida cancels your appointment, <strong>no cancellation fee</strong> will be charged.
+          </div>
+        </div>
+
+        <!-- 2. PATIENT BOOK AN APPOINTMENT -->
+        <div id="patientDashBookSection" class="hidden">
+          <div class="info-card">
+            <h3 class="history-section-title">Book a Dental Appointment</h3>
+            <p class="login-desc" style="margin-bottom: 16px;">
+              Consultation Doctor: <strong>Dr. Ardeen Oida</strong> &bull; Advance booking required (at least 1 day ahead).
+            </p>
+            <form id="patientDashBookForm" onsubmit="handlePatientDashBookingSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pBookCategory">Dental Category <span class="req">*</span></label>
+                  <select id="pBookCategory" onchange="populatePatientDashServiceOptions()" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="pBookService">Treatment / Procedure <span class="req">*</span></label>
+                  <select id="pBookService" onchange="updatePatientDashServiceMeta()" required></select>
+                </div>
+              </div>
+
+              <div class="form-row-three">
+                <div class="form-group">
+                  <label>Estimated Rate</label>
+                  <input type="text" id="pBookRatePreview" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Estimated Duration</label>
+                  <input type="text" id="pBookDurationPreview" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="pBookPaymentMethod">Payment Method <span class="req">*</span></label>
+                  <select id="pBookPaymentMethod" required>
+                    <option value="Cash">Cash (At Clinic)</option>
+                    <option value="GCash">Online Payment — GCash</option>
+                    <option value="Maya">Online Payment — Maya</option>
+                    <option value="Bank Transfer">Online Payment — Bank Transfer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pBookDate">Preferred Date <span class="req">*</span></label>
+                  <input type="date" id="pBookDate" onchange="onPatientDashDateChange()" required />
+                </div>
+                <div class="form-group">
+                  <label for="pBookTime">Available Time Slot <span class="req">*</span></label>
+                  <select id="pBookTime" required></select>
+                </div>
+              </div>
+              <p id="pBookSlotNote" class="slot-note" style="margin-bottom: 12px;"></p>
+
+              <div class="form-group">
+                <label for="pBookNotes">Notes / Dental Concerns (Optional)</label>
+                <textarea id="pBookNotes" rows="3" placeholder="Describe any symptoms, tooth sensitivity, or special requests"></textarea>
+              </div>
+
+              <div class="cancellation-policy-box" style="margin-bottom: 16px;">
+                <strong>Cancellation Notice:</strong> Client-initiated cancellations incur a <strong id="pBookCancelFeeLabel">₱500</strong> cancellation fee. Doctor-initiated cancellations carry no fee.
+              </div>
+
+              <button type="submit" id="pBookSubmitBtn" class="btn btn-primary">
+                Confirm Appointment Request
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 3. PATIENT MY APPOINTMENTS -->
+        <div id="patientDashAppointmentsSection" class="hidden">
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Ref &amp; Schedule</th>
+                  <th>Service &amp; Dentist</th>
+                  <th>Notes</th>
+                  <th>Status &amp; Cancellation Fee</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientMyAppointmentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. PATIENT MY DENTAL RECORDS -->
+        <div id="patientDashRecordsSection" class="hidden">
+          <div class="info-card" style="margin-bottom: 16px;">
+            <div class="summary-header-row" style="margin-bottom: 0;">
+              <div>
+                <h3 style="margin-bottom: 2px;">Dental Consultation &amp; Treatment History</h3>
+                <p class="table-sub-text">Recorded by Dr. Ardeen Oida</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printCurrentPatientRecords()">
+                Print Dental Records
+              </button>
+            </div>
+          </div>
+          <div id="patientMyDentalRecordsList" class="visit-timeline" style="max-height: none;"></div>
+        </div>
+
+        <!-- 5. PATIENT BILLING & PAYMENTS -->
+        <div id="patientDashBillingSection" class="hidden">
+          <div class="admin-stats-grid" style="margin-bottom: 18px;">
+            <div class="stat-card">
+              <span class="stat-label">Total Billed</span>
+              <strong class="stat-value" id="pBillTotal">₱0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Paid</span>
+              <strong class="stat-value stat-green" id="pBillPaid">₱0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Cancellation Fees Due</span>
+              <strong class="stat-value stat-mauve" id="pBillCancelFees">₱0</strong>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Receipt / Ref</th>
+                  <th>Service &amp; Schedule</th>
+                  <th>Amount &amp; Cancellation Fee</th>
+                  <th>Payment Method &amp; Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="patientBillingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. PATIENT NOTIFICATIONS -->
+        <div id="patientDashNotificationsSection" class="hidden">
+          <div class="info-card" style="margin-bottom: 16px;">
+            <div class="summary-header-row" style="margin-bottom: 0;">
+              <h3 style="margin-bottom: 0;">Appointment &amp; Clinic Notifications</h3>
+              <button type="button" class="btn btn-outline btn-xs" onclick="markAllPatientNotificationsRead()">
+                Mark All as Read
+              </button>
+            </div>
+          </div>
+          <div id="patientNotificationsList" class="activity-feed-list"></div>
+        </div>
+
+        <!-- 7. PATIENT MY PROFILE -->
+        <div id="patientDashProfileSection" class="hidden">
+          <div class="info-card">
+            <h3 class="history-section-title">Personal &amp; Contact Information</h3>
+            <form id="patientProfileUpdateForm" onsubmit="handleUpdatePatientProfile(event)">
+              <div class="form-row-three">
+                <div class="form-group">
+                  <label for="pProfLastName">Last Name <span class="req">*</span></label>
+                  <input type="text" id="pProfLastName" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+                <div class="form-group">
+                  <label for="pProfFirstName">First Name <span class="req">*</span></label>
+                  <input type="text" id="pProfFirstName" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+                <div class="form-group">
+                  <label for="pProfMiddleName">Middle Name <span class="req">*</span></label>
+                  <input type="text" id="pProfMiddleName" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+              </div>
+
+              <div class="form-row-four">
+                <div class="form-group">
+                  <label for="pProfBirthdate">Birthdate <span class="req">*</span></label>
+                  <input type="date" id="pProfBirthdate" onchange="syncProfileAgeFromBirthdate()" required />
+                </div>
+                <div class="form-group">
+                  <label for="pProfAge">Age <span class="req">*</span></label>
+                  <input type="number" id="pProfAge" min="0" max="130" required />
+                </div>
+                <div class="form-group">
+                  <label for="pProfSex">Sex <span class="req">*</span></label>
+                  <select id="pProfSex" required>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pProfReligion">Religion <span class="req">*</span></label>
+                  <input type="text" id="pProfReligion" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pProfAddress">Home Address <span class="req">*</span></label>
+                <input type="text" id="pProfAddress" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pProfOccupation">Occupation <span class="req">*</span></label>
+                  <input type="text" id="pProfOccupation" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+                <div class="form-group">
+                  <label for="pProfGuardian">Parent/Guardian's Name - Occupation <span class="req">*</span></label>
+                  <input type="text" id="pProfGuardian" oninput="sanitizeTextNoNumbers(this)" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="pProfPhone">Cellphone Number (11 Digits) <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="pProfPhone"
+                    inputmode="numeric"
+                    maxlength="11"
+                    pattern="\d{11}"
+                    oninput="sanitizePhoneInput(this)"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="pProfEmail">Registered Gmail Address</label>
+                  <input type="email" id="pProfEmail" readonly />
+                </div>
+              </div>
+
+              <p id="pProfSaveMsg" class="slot-note"></p>
+              <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 8. PATIENT SETTINGS -->
+        <div id="patientDashSettingsSection" class="hidden">
+          <div class="staff-grid-two-col">
+            <div class="info-card">
+              <h3 class="history-section-title">Change Account Password</h3>
+              <form id="patientChangePasswordForm" onsubmit="handlePatientChangePassword(event)">
+                <div class="form-group">
+                  <label for="pSetCurrentPass">Current Password <span class="req">*</span></label>
+                  <input type="password" id="pSetCurrentPass" required />
+                </div>
+                <div class="form-group">
+                  <label for="pSetNewPass">New Password <span class="req">*</span></label>
+                  <input type="password" id="pSetNewPass" minlength="4" required />
+                </div>
+                <div class="form-group">
+                  <label for="pSetConfirmPass">Confirm New Password <span class="req">*</span></label>
+                  <input type="password" id="pSetConfirmPass" minlength="4" required />
+                </div>
+                <p id="pSetPassMsg" class="slot-note"></p>
+                <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+              </form>
+            </div>
+
+            <div class="info-card">
+              <h3 class="history-section-title">Preferences &amp; Security</h3>
+              <form id="patientPrefsForm" onsubmit="handleSavePatientPreferences(event)">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="pPrefEmailReminders" checked />
+                  <label for="pPrefEmailReminders" style="margin-bottom: 0;">Receive appointment status reminders via Gmail</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="pPrefSmsReminders" checked />
+                  <label for="pPrefSmsReminders" style="margin-bottom: 0;">Receive SMS reminders for confirmed schedules</label>
+                </div>
+                <p id="pPrefSaveMsg" class="slot-note" style="margin-top: 10px;"></p>
+                <button type="submit" class="btn btn-outline btn-sm" style="margin-top: 12px;">Save Preferences</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ADMIN / STAFF / DOCTOR CLINIC PORTAL (NO EMOJIS — CLEAN SVG ICONS)
+       ========================================================= -->
+  <section id="adminDashboardView" class="admin-section hidden" aria-live="polite">
+    <div class="container admin-layout">
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand-box">
+          <span class="badge-mauve" id="activeStaffRoleBadge">ROLE: ADMIN</span>
+          <div class="sidebar-user-name" id="activeStaffUserLabel">Admin</div>
+          <div class="table-sub-text" id="activeStaffRoleTitle">System Management</div>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Clinic Staff Navigation">
+          <button type="button" class="sidebar-item active" id="sideDashboardBtn" onclick="switchAdminSection('dashboard')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            </span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideAppointmentsBtn" onclick="switchAdminSection('appointments')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span>Appointments</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideRecordsBtn" onclick="switchAdminSection('records')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span>Patients &amp; Records</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideBillingBtn" onclick="switchAdminSection('billing')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            <span>Billing &amp; Fees</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideAvailabilityBtn" onclick="switchAdminSection('availability')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span>Doctor Schedule</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideServicesBtn" onclick="switchAdminSection('services')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+            <span>Services &amp; Pricing</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideReportsBtn" onclick="switchAdminSection('reports')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <span>Reports</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideHistoryBtn" onclick="switchAdminSection('history')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span>History</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideStaffBtn" onclick="switchAdminSection('staff')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </span>
+            <span>User Accounts</span>
+          </button>
+          <button type="button" class="sidebar-item" id="sideSettingsBtn" onclick="switchAdminSection('settings')">
+            <span class="sidebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span>System Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer-actions">
+          <button type="button" class="btn btn-outline btn-sm btn-block" style="margin-top: 0;" onclick="openHomeView()">
+            &larr; Public Website
+          </button>
+          <button type="button" class="btn btn-neutral btn-sm btn-block" style="margin-top: 8px;" onclick="logoutStaff('You have been logged out.')">
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main-content">
+        <div class="admin-header-bar">
+          <div>
+            <span class="badge-mauve" id="clinicPortalRoleScope">CLINIC MANAGEMENT PORTAL</span>
+            <h2 class="admin-title" id="adminSectionHeading">Dashboard</h2>
+            <p class="admin-subtitle" id="adminSectionSubheading">Overview of appointments, patient records, billing receipts, and clinic activity.</p>
+          </div>
+        </div>
+
+        <!-- SECTION 1: DASHBOARD -->
+        <div id="adminDashboardSection">
+          <div class="admin-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Appointments</span>
+              <strong class="stat-value" id="statTotal">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Pending</span>
+              <strong class="stat-value stat-mauve" id="statPending">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Confirmed / Checked In</span>
+              <strong class="stat-value stat-blue" id="statConfirmed">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Completed</span>
+              <strong class="stat-value stat-green" id="statCompleted">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Followed Up</span>
+              <strong class="stat-value stat-indigo" id="statFollowedUp">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Registered Patients</span>
+              <strong class="stat-value" id="statPatients">0</strong>
+            </div>
+          </div>
+
+          <div class="info-card" style="margin-bottom: 16px;">
+            <h3 class="history-section-title" id="roleResponsibilitiesTitle">Role Responsibilities</h3>
+            <p class="table-sub-text" id="roleResponsibilitiesDesc"></p>
+          </div>
+
+          <div class="policy-info-box">
+            <strong>Clinic Cancellation &amp; Booking Policy:</strong>
+            Patients must sign in with a valid Gmail account and 11-digit phone number before booking.
+            Advance booking is required (at least 1 day prior).
+            If <strong>Dr. Ardeen Oida</strong> cancels an appointment, <strong>no cancellation fee</strong> applies (₱0).
+            If the <strong>client/patient</strong> cancels, a <strong id="adminPolicyCancelFee">₱500</strong> cancellation fee applies.
+          </div>
+        </div>
+
+        <!-- SECTION 2: APPOINTMENTS & SCHEDULE MANAGEMENT -->
+        <div id="adminAppointmentsSection" class="hidden">
+          <div class="admin-toolbar-extended">
+            <input
+              type="text"
+              id="adminSearchInput"
+              placeholder="Search patient name, phone, or service..."
+              oninput="renderAdminTable()"
+            />
+            <select id="adminStatusFilter" onchange="renderAdminTable()">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Checked In">Checked In</option>
+              <option value="Completed">Completed</option>
+              <option value="Followed Up">Followed Up</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <div class="date-range-group">
+              <label for="dateFromFilter">From Date</label>
+              <input type="date" id="dateFromFilter" onchange="renderAdminTable()" />
+            </div>
+            <div class="date-range-group">
+              <label for="dateToFilter">To Date</label>
+              <input type="date" id="dateToFilter" onchange="renderAdminTable()" />
+            </div>
+            <button type="button" class="btn btn-neutral btn-sm" onclick="clearAppointmentDateFilters()">
+              Clear Dates
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Schedule</th>
+                  <th>Patient Info</th>
+                  <th>Service, Dentist &amp; Billing</th>
+                  <th>Notes &amp; Diagnosis</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 3: PATIENTS & DENTAL RECORDS -->
+        <div id="adminRecordsSection" class="hidden">
+          <div class="admin-toolbar-records">
+            <input
+              type="text"
+              id="patientRecordSearchInput"
+              placeholder="Search by name, Gmail, phone, address, occupation, or treatment..."
+              oninput="renderPatientRecordsTable()"
+            />
+            <div class="date-range-group">
+              <label for="recordMonthFrom">From Month</label>
+              <input type="month" id="recordMonthFrom" onchange="renderPatientRecordsTable()" />
+            </div>
+            <div class="date-range-group">
+              <label for="recordMonthTo">To Month</label>
+              <input type="month" id="recordMonthTo" onchange="renderPatientRecordsTable()" />
+            </div>
+            <button type="button" class="btn btn-neutral btn-sm" onclick="clearRecordMonthFilters()">
+              Reset Months
+            </button>
+            <button type="button" class="btn btn-primary btn-sm hidden" id="registerPatientBtn" onclick="openStaffRegisterPatientModal()">
+              + Register New Patient
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Full Name &amp; Age / Sex / Birthdate</th>
+                  <th>Contact &amp; Address</th>
+                  <th>Religion, Occupation &amp; Guardian</th>
+                  <th>Visits</th>
+                  <th>Records &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientRecordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 4: BILLING & CANCELLATION FEES -->
+        <div id="adminBillingSection" class="hidden">
+          <div class="admin-stats-grid" style="margin-bottom: 18px;">
+            <div class="stat-card">
+              <span class="stat-label">Collected Payments</span>
+              <strong class="stat-value stat-green" id="billCollectedTotal">₱0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Pending Appointment Balances</span>
+              <strong class="stat-value stat-blue" id="billPendingTotal">₱0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Client Cancellation Fees</span>
+              <strong class="stat-value stat-mauve" id="billCancelFeeTotal">₱0</strong>
+            </div>
+          </div>
+
+          <div class="admin-toolbar-extended">
+            <input
+              type="text"
+              id="billingSearchInput"
+              placeholder="Search by patient name, receipt no., or appointment ID..."
+              oninput="renderBillingManagementTable()"
+            />
+            <select id="billingFilterSelect" onchange="renderBillingManagementTable()">
+              <option value="ALL">All Transactions</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending Payment</option>
+              <option value="CancelFeeUnpaid">Unpaid Cancellation Fees</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Receipt &amp; Ref</th>
+                  <th>Patient</th>
+                  <th>Service &amp; Schedule</th>
+                  <th>Amount &amp; Payment Status</th>
+                  <th>Cancellation Fee</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billingManagementTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 5: DOCTOR CONSULTATION SCHEDULE / AVAILABILITY -->
+        <div id="adminAvailabilitySection" class="hidden">
+          <div class="staff-grid-two-col">
+            <div class="info-card">
+              <h3 class="history-section-title">Dr. Ardeen Oida — Consultation Hours &amp; Days</h3>
+              <form id="doctorAvailabilityForm" onsubmit="handleSaveDoctorAvailability(event)">
+                <div class="form-group">
+                  <label>Available Clinic Days</label>
+                  <div class="days-checkbox-grid">
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="1" /> Mon</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="2" /> Tue</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="3" /> Wed</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="4" /> Thu</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="5" /> Fri</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="6" /> Sat</label>
+                    <label class="day-chip"><input type="checkbox" name="docDay" value="0" /> Sun</label>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="docStartHour">Start Time</label>
+                    <select id="docStartHour"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="docEndHour">End Time</label>
+                    <select id="docEndHour"></select>
+                  </div>
+                </div>
+                <p id="docAvailabilitySavedMsg" class="slot-note"></p>
+                <button type="submit" id="saveDocAvailabilityBtn" class="btn btn-primary btn-sm">
+                  Save Consultation Schedule
+                </button>
+              </form>
+            </div>
+
+            <div class="info-card">
+              <h3 class="history-section-title">Unavailable / Blocked Consultation Dates</h3>
+              <form id="blockDateForm" onsubmit="handleAddBlockedDate(event)" class="form-row" style="align-items: end; margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="docBlockedDateInput">Unavailable Date</label>
+                  <input type="date" id="docBlockedDateInput" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="docBlockedReasonInput">Reason (Optional)</label>
+                  <input type="text" id="docBlockedReasonInput" placeholder="e.g. Conference / Leave" />
+                </div>
+                <button type="submit" id="addBlockedDateBtn" class="btn btn-mauve btn-sm" style="grid-column: 1 / -1;">
+                  + Mark Date Unavailable
+                </button>
+              </form>
+              <div id="docBlockedDatesList" class="activity-feed-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: SERVICES & TREATMENT PRICING (ADMIN ONLY) -->
+        <div id="adminServicesSection" class="hidden">
+          <div class="info-card" style="margin-bottom: 18px;">
+            <div class="summary-header-row" style="margin-bottom: 0;">
+              <div>
+                <h3 style="margin-bottom: 4px;">Manage Services &amp; Treatment Prices</h3>
+                <p class="table-sub-text">Changes update the public Services page and booking prices immediately.</p>
+              </div>
+              <button type="button" class="btn btn-neutral btn-xs" onclick="resetServicesToDefault()">
+                Reset Default Prices
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Service / Treatment Variant</th>
+                  <th>Duration</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminServicesPricingBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 7: REPORTS GENERATOR (DAILY / WEEKLY / MONTHLY — ADMIN ONLY) -->
+        <div id="adminReportsSection" class="hidden">
+          <div class="admin-toolbar-extended">
+            <div class="date-range-group">
+              <label for="reportPeriodType">Report Type</label>
+              <select id="reportPeriodType" onchange="renderClinicReport()">
+                <option value="daily">Daily Report</option>
+                <option value="weekly">Weekly Report</option>
+                <option value="monthly" selected>Monthly Report</option>
+              </select>
+            </div>
+            <div class="date-range-group">
+              <label for="reportReferenceDate">Reference Date</label>
+              <input type="date" id="reportReferenceDate" onchange="renderClinicReport()" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="renderClinicReport()">
+              Generate Report
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="printClinicReport()">
+              Print Report
+            </button>
+          </div>
+
+          <div id="clinicReportOutput"></div>
+        </div>
+
+        <!-- SECTION 8: ACTIVITY & TRANSACTION HISTORY -->
+        <div id="adminHistorySection" class="hidden">
+          <div class="history-filter-bar">
+            <input
+              type="text"
+              id="activitySearchInput"
+              placeholder="Filter history by patient, action, receipt ID, or payment method..."
+              oninput="renderActivityHistory()"
+            />
+            <div class="date-range-group">
+              <label for="historyDateFrom">From Date</label>
+              <input type="date" id="historyDateFrom" onchange="renderActivityHistory()" />
+            </div>
+            <div class="date-range-group">
+              <label for="historyDateTo">To Date</label>
+              <input type="date" id="historyDateTo" onchange="renderActivityHistory()" />
+            </div>
+          </div>
+
+          <div id="activityHistoryList" class="activity-feed-list"></div>
+        </div>
+
+        <!-- SECTION 9: USER ACCOUNTS (ADMIN ONLY: ADD, EDIT, DEACTIVATE) -->
+        <div id="adminStaffSection" class="hidden">
+          <div class="staff-grid-two-col">
+            <div class="info-card">
+              <h3 class="history-section-title" id="staffFormHeading">Add Staff / Doctor / Admin Account</h3>
+              <form id="addStaffAccountForm" onsubmit="handleSaveStaffAccount(event)">
+                <input type="hidden" id="editingStaffId" value="" />
+                <div class="form-group">
+                  <label for="newStaffName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="newStaffName" placeholder="e.g. Dr. Ardeen Oida or Staff" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="newStaffUsername">Username <span class="req">*</span></label>
+                    <input type="text" id="newStaffUsername" placeholder="Enter username" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="newStaffRole">Role <span class="req">*</span></label>
+                    <select id="newStaffRole" required>
+                      <option value="Staff">Staff (Appointment Management)</option>
+                      <option value="Doctor">Doctor (Dental Consultation)</option>
+                      <option value="Admin">Admin (System Management)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="newStaffPassword">Password <span class="req">*</span></label>
+                  <input type="password" id="newStaffPassword" placeholder="Set password" minlength="4" required />
+                </div>
+                <p id="addStaffMessage" class="slot-note"></p>
+                <div style="display:flex; gap:8px;">
+                  <button type="submit" id="saveStaffSubmitBtn" class="btn btn-primary btn-sm">
+                    + Create Account
+                  </button>
+                  <button type="button" id="cancelEditStaffBtn" class="btn btn-neutral btn-sm hidden" onclick="resetStaffForm()">
+                    Cancel Edit
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="info-card">
+              <h3 class="history-section-title">Quick Password Reset</h3>
+              <form id="changeStaffPasswordForm" onsubmit="handleChangeStaffPassword(event)">
+                <div class="form-group">
+                  <label for="targetStaffSelect">Select Account <span class="req">*</span></label>
+                  <select id="targetStaffSelect" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="updatedStaffPassword">New Password <span class="req">*</span></label>
+                  <input type="password" id="updatedStaffPassword" placeholder="Enter new password" minlength="4" required />
+                </div>
+                <div class="form-group">
+                  <label for="confirmUpdatedStaffPassword">Confirm New Password <span class="req">*</span></label>
+                  <input type="password" id="confirmUpdatedStaffPassword" placeholder="Re-enter new password" minlength="4" required />
+                </div>
+                <p id="passwordChangeMessage" class="slot-note"></p>
+                <button type="submit" class="btn btn-mauve btn-sm">
+                  Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="table-wrapper" style="margin-top: 20px;">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Account Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffAccountsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 10: SYSTEM SETTINGS & OTP DELIVERY GATEWAYS (ADMIN ONLY) -->
+        <div id="adminSettingsSection" class="hidden">
+          <div class="info-card">
+            <h3 class="history-section-title">Clinic System Settings &amp; Verification Gateways</h3>
+            <form id="systemSettingsForm" onsubmit="handleSaveSystemSettings(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sysClinicName">Clinic Name <span class="req">*</span></label>
+                  <input type="text" id="sysClinicName" required />
+                </div>
+                <div class="form-group">
+                  <label for="sysClinicPhone">Clinic Contact Number <span class="req">*</span></label>
+                  <input type="text" id="sysClinicPhone" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sysClinicEmail">Clinic Email <span class="req">*</span></label>
+                  <input type="email" id="sysClinicEmail" required />
+                </div>
+                <div class="form-group">
+                  <label for="sysCancelFee">Client Cancellation Fee (PHP) <span class="req">*</span></label>
+                  <input type="number" id="sysCancelFee" min="0" step="50" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sysAdvanceDays">Minimum Advance Booking (Days) <span class="req">*</span></label>
+                  <input type="number" id="sysAdvanceDays" min="1" max="30" required />
+                </div>
+                <div class="form-group">
+                  <label for="sysSessionTimeout">Auto-Logout Inactivity (Minutes) <span class="req">*</span></label>
+                  <input type="number" id="sysSessionTimeout" min="1" max="60" required />
+                </div>
+              </div>
+
+              <div class="summary-divider"></div>
+              <h4 class="history-section-title" style="font-size: 0.92rem;">Optional Live Email &amp; SMS OTP Delivery (EmailJS / SMS Webhook)</h4>
+              <div class="form-row-three">
+                <div class="form-group">
+                  <label for="sysEmailJsServiceId">EmailJS Service ID</label>
+                  <input type="text" id="sysEmailJsServiceId" placeholder="Optional (e.g. service_xxx)" />
+                </div>
+                <div class="form-group">
+                  <label for="sysEmailJsTemplateId">EmailJS Template ID</label>
+                  <input type="text" id="sysEmailJsTemplateId" placeholder="Optional (e.g. template_xxx)" />
+                </div>
+                <div class="form-group">
+                  <label for="sysEmailJsPublicKey">EmailJS Public Key</label>
+                  <input type="text" id="sysEmailJsPublicKey" placeholder="Optional public key" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sysSmsWebhookUrl">SMS API / Webhook URL (POST JSON { to, message, code })</label>
+                <input type="url" id="sysSmsWebhookUrl" placeholder="Optional (e.g. https://your-backend.com/api/send-sms)" />
+              </div>
+
+              <p id="sysSettingsSavedMsg" class="slot-note"></p>
+              <button type="submit" class="btn btn-primary btn-sm">Save System Settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODALS FOR STAFF / DOCTOR / ADMIN OPERATIONS
+       ========================================================= -->
+
+  <!-- CANCEL APPOINTMENT MODAL -->
+  <div id="cancelAppointmentModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="cancelModalRefBadge">CANCEL APPOINTMENT</span>
+          <h2>Cancellation Details</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeCancelAppointmentModal()">&times;</button>
+      </div>
+      <form id="cancelAppointmentForm" onsubmit="handleConfirmStaffCancel(event)">
+        <input type="hidden" id="cancelTargetAptId" />
+        <div class="form-group">
+          <label for="cancelInitiatedBy">Cancellation Initiated By <span class="req">*</span></label>
+          <select id="cancelInitiatedBy" onchange="updateCancelFeePreviewText()" required>
+            <option value="Patient">Client / Patient Request (Cancellation Fee Applies)</option>
+            <option value="Doctor">Doctor / Clinic Unavailable (No Fee — ₱0)</option>
+          </select>
+        </div>
+        <div class="cancellation-policy-box" id="cancelFeeNoticeBox" style="margin-bottom: 14px;"></div>
+        <div class="form-group">
+          <label for="cancelReasonInput">Reason / Notes <span class="req">*</span></label>
+          <textarea id="cancelReasonInput" rows="3" placeholder="Enter reason for cancellation" required></textarea>
+        </div>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeCancelAppointmentModal()">Back</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm Cancellation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESCHEDULE APPOINTMENT MODAL -->
+  <div id="rescheduleModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="reschedRefBadge">RESCHEDULE</span>
+          <h2>Reschedule Appointment</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeRescheduleModal()">&times;</button>
+      </div>
+      <p class="login-desc" id="reschedPatientInfo"></p>
+      <form id="rescheduleForm" onsubmit="handleRescheduleSubmit(event)">
+        <input type="hidden" id="reschedAptId" />
+        <div class="form-group">
+          <label for="reschedDate">New Date <span class="req">*</span></label>
+          <input type="date" id="reschedDate" onchange="populateRescheduleTimeSlots()" required />
+        </div>
+        <div class="form-group">
+          <label for="reschedTime">Available Time Slot <span class="req">*</span></label>
+          <select id="reschedTime" required></select>
+        </div>
+        <p id="reschedSlotNote" class="slot-note"></p>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeRescheduleModal()">Cancel</button>
+          <button type="submit" id="reschedSubmitBtn" class="btn btn-primary btn-sm">Save New Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DOCTOR TREATMENT & DIAGNOSIS NOTES MODAL -->
+  <div id="treatmentRecordModal" class="modal-backdrop" aria-hidden="true">
+    <div class="followup-modal-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="treatModalRefBadge">DENTAL TREATMENT RECORD</span>
+          <h2>Diagnosis &amp; Treatment Notes</h2>
+          <p class="login-desc" id="treatPatientBanner" style="margin-bottom: 0;"></p>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeTreatmentRecordModal()">&times;</button>
+      </div>
+      <div class="summary-divider"></div>
+      <form id="treatmentRecordForm" onsubmit="handleSaveTreatmentRecord(event)">
+        <input type="hidden" id="treatAptId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="treatToothArea">Tooth / Oral Area</label>
+            <input type="text" id="treatToothArea" placeholder="e.g. Tooth #16, Upper Arch" />
+          </div>
+          <div class="form-group">
+            <label for="treatUpdateStatus">Appointment Status</label>
+            <select id="treatUpdateStatus">
+              <option value="KEEP">Keep Current Status</option>
+              <option value="Completed">Mark as Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="treatDiagnosis">Clinical Diagnosis <span class="req">*</span></label>
+          <input type="text" id="treatDiagnosis" placeholder="e.g. Dental caries, Gingivitis, Malocclusion" required />
+        </div>
+        <div class="form-group">
+          <label for="treatNotes">Treatment Performed &amp; Clinical Notes <span class="req">*</span></label>
+          <textarea id="treatNotes" rows="4" placeholder="Record procedures performed, materials used, and post-treatment instructions" required></textarea>
+        </div>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeTreatmentRecordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Treatment Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECORD PAYMENT MODAL -->
+  <div id="recordPaymentModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="payModalRefBadge">RECORD PAYMENT</span>
+          <h2>Payment &amp; Receipt</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeRecordPaymentModal()">&times;</button>
+      </div>
+      <p class="login-desc" id="payModalPatientInfo"></p>
+      <form id="recordPaymentForm" onsubmit="handleRecordPaymentSubmit(event)">
+        <input type="hidden" id="payAptId" />
+        <div class="form-group">
+          <label for="payMethodSelect">Payment Method <span class="req">*</span></label>
+          <select id="payMethodSelect" required>
+            <option value="Cash">Cash</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="payAmountInput">Amount Paid (PHP) <span class="req">*</span></label>
+            <input type="number" id="payAmountInput" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="payStatusSelect">Payment Status <span class="req">*</span></label>
+            <select id="payStatusSelect" required>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="payCancelFeeWrap">
+          <label for="payCancelFeeStatusSelect">Cancellation Fee Status</label>
+          <select id="payCancelFeeStatusSelect">
+            <option value="Unpaid">Unpaid</option>
+            <option value="Paid">Paid</option>
+            <option value="Waived">Waived</option>
+          </select>
+        </div>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeRecordPaymentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Issue Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STAFF / ADMIN REGISTER OR EDIT PATIENT MODAL -->
+  <div id="staffPatientModal" class="modal-backdrop" aria-hidden="true">
+    <div class="followup-modal-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="staffPatModalBadge">PATIENT REGISTRATION</span>
+          <h2 id="staffPatModalTitle">Register New Patient</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeStaffPatientModal()">&times;</button>
+      </div>
+      <form id="staffPatientForm" onsubmit="handleSaveStaffPatient(event)">
+        <input type="hidden" id="staffPatEditKey" value="" />
+        <div class="form-row-three">
+          <div class="form-group">
+            <label for="spLastName">Last Name <span class="req">*</span></label>
+            <input type="text" id="spLastName" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+          <div class="form-group">
+            <label for="spFirstName">First Name <span class="req">*</span></label>
+            <input type="text" id="spFirstName" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+          <div class="form-group">
+            <label for="spMiddleName">Middle Name <span class="req">*</span></label>
+            <input type="text" id="spMiddleName" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+        </div>
+        <div class="form-row-four">
+          <div class="form-group">
+            <label for="spBirthdate">Birthdate <span class="req">*</span></label>
+            <input type="date" id="spBirthdate" onchange="syncStaffPatAge()" required />
+          </div>
+          <div class="form-group">
+            <label for="spAge">Age <span class="req">*</span></label>
+            <input type="number" id="spAge" min="0" max="130" required />
+          </div>
+          <div class="form-group">
+            <label for="spSex">Sex <span class="req">*</span></label>
+            <select id="spSex" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="spReligion">Religion <span class="req">*</span></label>
+            <input type="text" id="spReligion" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="spAddress">Home Address <span class="req">*</span></label>
+          <input type="text" id="spAddress" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="spOccupation">Occupation <span class="req">*</span></label>
+            <input type="text" id="spOccupation" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+          <div class="form-group">
+            <label for="spGuardian">Parent/Guardian - Occupation <span class="req">*</span></label>
+            <input type="text" id="spGuardian" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="spPhone">Cellphone Number (11 Digits) <span class="req">*</span></label>
+            <input
+              type="tel"
+              id="spPhone"
+              inputmode="numeric"
+              maxlength="11"
+              pattern="\d{11}"
+              placeholder="09171234567"
+              oninput="sanitizePhoneInput(this)"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="spEmail">Gmail Address <span class="req">*</span></label>
+            <input type="email" id="spEmail" placeholder="name@gmail.com" required />
+          </div>
+        </div>
+        <p id="spFormErrorMsg" class="login-error hidden"></p>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeStaffPatientModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Patient Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT SERVICE PRICE MODAL (ADMIN ONLY) -->
+  <div id="editServicePriceModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve">SERVICES &amp; PRICING</span>
+          <h2>Edit Service Price</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeEditServiceModal()">&times;</button>
+      </div>
+      <form id="editServicePriceForm" onsubmit="handleSaveServicePrice(event)">
+        <input type="hidden" id="editSvcCatId" />
+        <input type="hidden" id="editSvcItemIdx" />
+        <input type="hidden" id="editSvcVarIdx" />
+        <div class="form-group">
+          <label>Service / Variant Name</label>
+          <input type="text" id="editSvcNameDisplay" readonly />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editSvcPriceInput">Treatment Price <span class="req">*</span></label>
+            <input type="text" id="editSvcPriceInput" placeholder="e.g. ₱1,200" required />
+          </div>
+          <div class="form-group">
+            <label for="editSvcDurationInput">Estimated Duration <span class="req">*</span></label>
+            <input type="text" id="editSvcDurationInput" placeholder="e.g. 45 mins" required />
+          </div>
+        </div>
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeEditServiceModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Update Price</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOLLOW-UP APPOINTMENT MODAL -->
+  <div id="followUpModal" class="modal-backdrop" aria-hidden="true">
+    <div class="followup-modal-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="followUpSourceRefBadge">FOLLOW-UP VISIT</span>
+          <h2>Schedule Follow-Up Appointment</h2>
+          <p class="login-desc" id="followUpPatientBanner" style="margin-bottom: 0;">
+            Patient Name &bull; Phone &bull; Email
+          </p>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeFollowUpModal()">&times; Close</button>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <form id="followUpForm" onsubmit="handleFollowUpSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="followUpCategory">Category <span class="req">*</span></label>
+            <input type="text" id="followUpCategory" oninput="sanitizeTextNoNumbers(this)" required />
+          </div>
+          <div class="form-group">
+            <label for="followUpService">Follow-Up Service / Procedure <span class="req">*</span></label>
+            <input type="text" id="followUpService" placeholder="e.g. Monthly Orthodontic Adjustment" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="followUpRate">Rate / Fee</label>
+            <input type="text" id="followUpRate" placeholder="e.g. ₱1,000 or Monthly Adjustment" required />
+          </div>
+          <div class="form-group">
+            <label for="followUpPaymentMethod">Billing / Payment Method</label>
+            <select id="followUpPaymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="followUpDate">Next Visit Date (Advance Booking) <span class="req">*</span></label>
+            <input type="date" id="followUpDate" onchange="onFollowUpDateChange()" required />
+          </div>
+          <div class="form-group">
+            <label for="followUpTime">Available Time Slot <span class="req">*</span></label>
+            <select id="followUpTime" required></select>
+          </div>
+        </div>
+        <p id="followUpSlotNote" class="slot-note" style="margin-bottom: 14px;"></p>
+
+        <div class="form-group">
+          <label for="followUpNotes">Clinical / Adjustment Notes</label>
+          <textarea
+            id="followUpNotes"
+            rows="3"
+            placeholder="e.g. Monthly braces adjustment, suture removal, or follow-up checkup"
+          ></textarea>
+        </div>
+
+        <div class="login-actions">
+          <button type="button" class="btn btn-neutral" onclick="closeFollowUpModal()">Cancel</button>
+          <button type="submit" id="saveFollowUpBtn" class="btn btn-primary">
+            Save Follow-Up Record &amp; Notify
+          </button>
+        </div>
+      </form>
+
+      <div id="followUpNotifyPanel" class="notify-panel hidden">
+        <div class="notify-success-banner">
+          New follow-up record created and patient notified!
+        </div>
+
+        <label for="followUpMessagePreview">Patient Notification Message</label>
+        <textarea id="followUpMessagePreview" rows="5" readonly></textarea>
+
+        <div class="notify-actions-row">
+          <a id="sendEmailNoticeBtn" href="#" class="btn btn-primary btn-sm">
+            Send via Email
+          </a>
+          <a id="sendSmsNoticeBtn" href="#" class="btn btn-mauve btn-sm">
+            Send via SMS
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyFollowUpMessage()">
+            Copy Message
+          </button>
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closeFollowUpModal()">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATIENT FULL PROFILE & VISIT HISTORY MODAL -->
+  <div id="patientHistoryModal" class="modal-backdrop" aria-hidden="true">
+    <div class="history-modal-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="historyPatientIdBadge">PAT-001</span>
+          <h2 id="historyPatientName">Patient Name</h2>
+          <p class="login-desc" id="historyPatientContact" style="margin-bottom: 0;">Phone &bull; Email</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="printPatientRecordHistory()">
+            Print Full Record
+          </button>
+          <button type="button" class="btn btn-neutral btn-sm" onclick="closePatientHistoryModal()">&times; Close</button>
+        </div>
+      </div>
+
+      <div class="summary-divider"></div>
+      <h3 class="history-section-title">Complete Account &amp; Registration Profile</h3>
+      <div id="patientFullProfileBox" class="confirmation-details-box" style="margin-bottom: 20px;"></div>
+
+      <h3 class="history-section-title">Dental History, Diagnosis &amp; Visit Records</h3>
+      <div id="patientVisitTimeline" class="visit-timeline"></div>
+    </div>
+  </div>
+
+  <!-- PAYMENT RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card receipt-modal-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve">OFFICIAL PAYMENT RECEIPT</span>
+          <h2>AAD Dental Clinic</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeReceiptModal()">&times;</button>
+      </div>
+
+      <div id="receiptContentBox" class="confirmation-details-box" style="margin-top: 12px;"></div>
+
+      <div class="login-actions">
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeReceiptModal()">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="printReceiptModal()">
+          Print Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT PORTAL MODAL (ACCESSIBLE VIA PROFILE ICON; ADMIN TAB HIDDEN DURING BOOKING) -->
+  <div id="authModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card auth-modal-card-wide">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve" id="authModalBadge">ACCOUNT PORTAL</span>
+          <h2 id="authModalTitle">Sign In</h2>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeAuthModal()">&times;</button>
+      </div>
+
+      <div id="authRequiredNotice" class="auth-required-banner hidden">
+        Please sign in to your patient account before booking an appointment. Don't have an account yet? Switch to <strong>Sign Up</strong> to register.
+      </div>
+
+      <!-- Mode Switch Tabs (Admin / Staff Login is ONLY shown when opened from top navbar profile icon) -->
+      <div class="auth-mode-tabs" id="authModeTabs">
+        <button type="button" class="btn btn-primary btn-xs" id="tabPatientSignInBtn" onclick="switchAuthTab('signin')">
+          Sign In
+        </button>
+        <button type="button" class="btn btn-outline btn-xs" id="tabPatientSignUpBtn" onclick="switchAuthTab('signup')">
+          Sign Up
+        </button>
+        <button type="button" class="btn btn-outline btn-xs" id="tabAdminSignInBtn" onclick="switchAuthTab('admin')">
+          Admin / Staff Login
+        </button>
+      </div>
+
+      <!-- PANEL 1: PATIENT SIGN IN -->
+      <div id="patientSignInPanel">
+        <p class="login-desc">Sign in to your patient account to access your dashboard or book an appointment.</p>
+        <form id="patientSignInForm" onsubmit="handlePatientSignIn(event)">
+          <div class="form-group">
+            <label for="patientLoginEmail">Gmail Address <span class="req">*</span></label>
+            <input type="email" id="patientLoginEmail" placeholder="yourname@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="patientLoginPassword">Password <span class="req">*</span></label>
+            <input type="password" id="patientLoginPassword" placeholder="Enter your password" required />
+          </div>
+          <div class="forgot-link-row">
+            <button type="button" class="inline-text-btn" onclick="openForgotPasswordPanel()">
+              Forgot Password?
+            </button>
+          </div>
+          <p id="patientLoginErrorMsg" class="login-error hidden">Invalid Gmail address or password.</p>
+          <div class="login-actions">
+            <button type="button" class="btn btn-neutral" onclick="closeAuthModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PANEL 2: FULL PATIENT SIGN UP (EMAIL & SMS VERIFICATION CODE) -->
+      <div id="patientSignUpPanel" class="hidden">
+        <div id="signUpStep1FormWrap">
+          <p class="login-desc">Complete all required details below. A valid <strong>@gmail.com</strong> address and <strong>11-digit</strong> cellphone number are required.</p>
+          <form id="patientSignUpForm" onsubmit="handleSendSignUpAuthCode(event)">
+            <div class="form-row-three">
+              <div class="form-group">
+                <label for="signUpLastName">Last Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpLastName"
+                  placeholder="Last name"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="signUpFirstName">First Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpFirstName"
+                  placeholder="First name"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="signUpMiddleName">Middle Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpMiddleName"
+                  placeholder="Middle name"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row-four">
+              <div class="form-group">
+                <label for="signUpBirthdate">Birthdate <span class="req">*</span></label>
+                <input type="date" id="signUpBirthdate" onchange="syncAgeFromBirthdate()" required />
+              </div>
+              <div class="form-group">
+                <label for="signUpAge">Age <span class="req">*</span></label>
+                <input
+                  type="number"
+                  id="signUpAge"
+                  min="0"
+                  max="130"
+                  placeholder="e.g. 21"
+                  oninput="sanitizeDigitsOnly(this)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="signUpSex">Sex <span class="req">*</span></label>
+                <select id="signUpSex" required>
+                  <option value="" disabled selected>Select sex</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="signUpReligion">Religion <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpReligion"
+                  placeholder="e.g. Roman Catholic"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signUpHomeAddress">Home Address <span class="req">*</span></label>
+              <input
+                type="text"
+                id="signUpHomeAddress"
+                placeholder="House/Lot No., Street, Barangay, City/Province"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signUpOccupation">Occupation <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpOccupation"
+                  placeholder="e.g. Student, Teacher, Engineer"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="signUpGuardian">Parent/Guardian's Name - Occupation <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="signUpGuardian"
+                  placeholder="e.g. Maria Dela Cruz - Accountant"
+                  oninput="sanitizeTextNoNumbers(this)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signUpPhone">Cellphone Number (11 Digits Only) <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="signUpPhone"
+                  inputmode="numeric"
+                  maxlength="11"
+                  pattern="\d{11}"
+                  placeholder="09185782346"
+                  oninput="sanitizePhoneInput(this)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="signUpEmail">Gmail Address (@gmail.com) <span class="req">*</span></label>
+                <input type="email" id="signUpEmail" placeholder="yourname@gmail.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signUpOtpChannel">Send 6-Digit Verification Code Via <span class="req">*</span></label>
+              <select id="signUpOtpChannel" required>
+                <option value="both" selected>Both Email (Gmail) &amp; SMS</option>
+                <option value="email">Email (Gmail) Only</option>
+                <option value="sms">SMS (11-Digit Mobile) Only</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signUpPassword">Password <span class="req">*</span></label>
+                <input type="password" id="signUpPassword" placeholder="Create password" minlength="4" required />
+              </div>
+              <div class="form-group">
+                <label for="signUpConfirmPassword">Re-enter Password <span class="req">*</span></label>
+                <input type="password" id="signUpConfirmPassword" placeholder="Re-enter password" minlength="4" required />
+              </div>
+            </div>
+
+            <p id="patientSignUpErrorMsg" class="login-error hidden"></p>
+            <div class="login-actions">
+              <button type="button" class="btn btn-neutral" onclick="closeAuthModal()">Cancel</button>
+              <button type="submit" class="btn btn-primary">Send Verification Code</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="signUpStep2VerifyWrap" class="hidden">
+          <div class="email-code-dispatch-box">
+            <div class="email-code-dispatch-title">Verification Code Dispatched</div>
+            <p class="email-code-dispatch-sub" id="signUpSentEmailNotice"></p>
+            <p class="table-sub-text" id="signUpDeliveryStatusText" style="margin-bottom: 10px;"></p>
+
+            <div class="otp-demo-toggle-row">
+              <a id="signUpEmailMailtoLink" href="#" class="btn btn-outline btn-xs">Open Email App</a>
+              <a id="signUpSmsLink" href="#" class="btn btn-outline btn-xs">Open SMS App</a>
+              <button type="button" class="btn btn-mauve btn-xs" id="toggleSignUpDemoInboxBtn" onclick="toggleSignUpDemoInbox()">
+                View Email / SMS Inbox
+              </button>
+            </div>
+
+            <div id="signUpDemoInboxBox" class="otp-demo-inbox hidden">
+              <div class="otp-message-card" id="signUpDemoEmailCard">
+                <div class="otp-msg-header"><strong>Email Inbox</strong> (<span id="signUpDemoEmailTo"></span>)</div>
+                <div class="otp-msg-body">Your AAD Dental Clinic verification code is: <strong id="signUpGeneratedCodeDisplay">000000</strong></div>
+              </div>
+              <div class="otp-message-card" id="signUpDemoSmsCard">
+                <div class="otp-msg-header"><strong>SMS Messages</strong> (<span id="signUpDemoSmsTo"></span>)</div>
+                <div class="otp-msg-body">AAD Dental Clinic OTP: <strong id="signUpGeneratedSmsCodeDisplay">000000</strong>. Do not share this code.</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="verifySignUpCodeForm" onsubmit="handleVerifySignUpCode(event)">
+            <div class="form-group">
+              <label for="signUpAuthCodeInput">Enter 6-Digit Code Sent to Your Email / SMS <span class="req">*</span></label>
+              <input
+                type="text"
+                id="signUpAuthCodeInput"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="Enter 6-digit code"
+                oninput="sanitizeDigitsOnly(this)"
+                required
+              />
+            </div>
+            <p id="signUpVerifyErrorMsg" class="login-error hidden">Invalid verification code. Please check the code sent to your Email or SMS.</p>
+            <div class="login-actions">
+              <button type="button" class="btn btn-neutral btn-sm" onclick="backToSignUpDetails()">&larr; Edit Info</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resendSignUpAuthCode()">Resend Code</button>
+              <button type="submit" class="btn btn-primary btn-sm">Verify &amp; Create Account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 3: FORGOT PASSWORD (SEND CODE TO EMAIL AND/OR SMS) -->
+      <div id="forgotPasswordPanel" class="hidden">
+        <p class="login-desc">Receive a 6-digit password reset code via your registered Gmail address and/or 11-digit SMS number.</p>
+
+        <div id="forgotStep1RequestWrap">
+          <form id="forgotRequestForm" onsubmit="handleSendForgotPasswordCode(event)">
+            <div class="form-group">
+              <label for="forgotEmailInput">Registered Gmail Address or 11-Digit Phone <span class="req">*</span></label>
+              <input type="text" id="forgotEmailInput" placeholder="yourname@gmail.com or 09171234567" required />
+            </div>
+            <div class="form-group">
+              <label for="forgotOtpChannel">Send Reset Code Via <span class="req">*</span></label>
+              <select id="forgotOtpChannel" required>
+                <option value="both" selected>Both Email (Gmail) &amp; SMS</option>
+                <option value="email">Email (Gmail) Only</option>
+                <option value="sms">SMS (11-Digit Mobile) Only</option>
+              </select>
+            </div>
+            <p id="forgotRequestErrorMsg" class="login-error hidden">No patient account found matching that Gmail or phone number.</p>
+            <div class="login-actions">
+              <button type="button" class="btn btn-neutral btn-sm" onclick="switchAuthTab('signin')">&larr; Back to Sign In</button>
+              <button type="submit" class="btn btn-primary btn-sm">Send Reset Code</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="forgotStep2ResetWrap" class="hidden">
+          <div class="email-code-dispatch-box">
+            <div class="email-code-dispatch-title">Password Reset Code Dispatched</div>
+            <p class="email-code-dispatch-sub" id="forgotSentEmailNotice"></p>
+            <p class="table-sub-text" id="forgotDeliveryStatusText" style="margin-bottom: 10px;"></p>
+
+            <div class="otp-demo-toggle-row">
+              <a id="forgotEmailMailtoLink" href="#" class="btn btn-outline btn-xs">Open Email App</a>
+              <a id="forgotSmsLink" href="#" class="btn btn-outline btn-xs">Open SMS App</a>
+              <button type="button" class="btn btn-mauve btn-xs" onclick="toggleForgotDemoInbox()">
+                View Email / SMS Inbox
+              </button>
+            </div>
+
+            <div id="forgotDemoInboxBox" class="otp-demo-inbox hidden">
+              <div class="otp-message-card" id="forgotDemoEmailCard">
+                <div class="otp-msg-header"><strong>Email Inbox</strong> (<span id="forgotDemoEmailTo"></span>)</div>
+                <div class="otp-msg-body">Your AAD Dental Clinic password reset code is: <strong id="forgotGeneratedCodeDisplay">000000</strong></div>
+              </div>
+              <div class="otp-message-card" id="forgotDemoSmsCard">
+                <div class="otp-msg-header"><strong>SMS Messages</strong> (<span id="forgotDemoSmsTo"></span>)</div>
+                <div class="otp-msg-body">AAD Dental Clinic Reset OTP: <strong id="forgotGeneratedSmsCodeDisplay">000000</strong>.</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="forgotResetForm" onsubmit="handleResetPasswordWithCode(event)">
+            <div class="form-group">
+              <label for="forgotCodeInput">Enter 6-Digit Reset Code <span class="req">*</span></label>
+              <input
+                type="text"
+                id="forgotCodeInput"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="Enter 6-digit code"
+                oninput="sanitizeDigitsOnly(this)"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="forgotNewPasswordInput">New Password <span class="req">*</span></label>
+                <input type="password" id="forgotNewPasswordInput" placeholder="New password" minlength="4" required />
+              </div>
+              <div class="form-group">
+                <label for="forgotConfirmPasswordInput">Re-enter Password <span class="req">*</span></label>
+                <input type="password" id="forgotConfirmPasswordInput" placeholder="Re-enter password" minlength="4" required />
+              </div>
+            </div>
+            <p id="forgotResetErrorMsg" class="login-error hidden">Invalid reset code or passwords do not match.</p>
+            <div class="login-actions">
+              <button type="button" class="btn btn-neutral btn-sm" onclick="switchAuthTab('signin')">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-sm">Reset Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 4: ADMIN / DOCTOR / STAFF LOGIN (ONLY INSIDE PROFILE ICON) -->
+      <div id="adminLoginPanel" class="hidden">
+        <p class="login-desc">Clinic staff access (Admin, Staff, or Dr. Ardeen Oida) to manage appointments and records.</p>
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" placeholder="Enter username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter password" required />
+          </div>
+          <p id="loginErrorMsg" class="login-error hidden"></p>
+          <div class="login-actions">
+            <button type="button" class="btn btn-neutral" onclick="closeAuthModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO-LOGOUT WARNING NOTIFICATION MODAL -->
+  <div id="autoLogoutModal" class="modal-backdrop" aria-hidden="true">
+    <div class="login-card">
+      <div class="login-header">
+        <div>
+          <span class="badge-mauve">SESSION SECURITY NOTICE</span>
+          <h2>Session Timeout Warning</h2>
+        </div>
+      </div>
+      <p class="login-desc" id="autoLogoutWarningText">
+        You have been inactive. You will be automatically logged out in <strong id="autoLogoutCountdown">30</strong> seconds.
+      </p>
+      <div class="login-actions">
+        <button type="button" class="btn btn-neutral" onclick="executeScheduledLogout()">Log Out Now</button>
+        <button type="button" class="btn btn-primary" onclick="staySignedIn()">Stay Signed In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN BOOKING VIEW -->
+  <div id="bookingModal" class="modal-backdrop" aria-hidden="true">
+    <div class="booking-shell">
+      <div class="booking-topbar">
+        <div class="topbar-brand">
+          <img src="images/aad-logo.jpg" alt="AAD Dental Clinic Logo" class="topbar-logo-img" />
+          <span class="topbar-title">AAD Dental Clinic</span>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm" onclick="closeBookingModal()">
+          &times; Close
+        </button>
+      </div>
+
+      <div class="booking-body">
+        <div class="booking-form-column">
+          <button type="button" class="back-link-btn" onclick="closeBookingModal()">
+            &larr; Back
+          </button>
+
+          <h2 class="section-heading">Enter your information</h2>
+
+          <form id="bookingForm" class="info-card" onsubmit="handleBookingSubmit(event)">
+            <div class="form-row-three">
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="req">*</span></label>
+                <input type="text" id="lastName" placeholder="Last name" oninput="sanitizeTextNoNumbers(this)" required />
+              </div>
+              <div class="form-group">
+                <label for="firstName">First Name <span class="req">*</span></label>
+                <input type="text" id="firstName" placeholder="First name" oninput="sanitizeTextNoNumbers(this)" required />
+              </div>
+              <div class="form-group">
+                <label for="middleName">Middle Name <span class="req">*</span></label>
+                <input type="text" id="middleName" placeholder="Middle name" oninput="sanitizeTextNoNumbers(this)" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Cellphone Number (11 Digits Only) <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  inputmode="numeric"
+                  maxlength="11"
+                  pattern="\d{11}"
+                  placeholder="09185782346"
+                  oninput="sanitizePhoneInput(this)"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" placeholder="yourname@gmail.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">Billing / Payment Method <span class="req">*</span></label>
+              <select id="paymentMethod" onchange="updateSummaryDisplay()" required>
+                <option value="Cash" selected>Cash (At Clinic)</option>
+                <option value="GCash">Online Payment — GCash</option>
+                <option value="Maya">Online Payment — Maya</option>
+                <option value="Bank Transfer">Online Payment — Bank Transfer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes / Special requests (Optional)</label>
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="Type your message or dental notes here"
+              ></textarea>
+            </div>
+
+            <div id="scheduleEditor" class="schedule-editor">
+              <p class="slot-note" style="margin-bottom: 10px;">
+                Advance booking required: Must be booked at least 1 day in advance. Past dates and unavailable doctor dates are disabled.
+              </p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookingDate">Preferred Date <span class="req">*</span></label>
+                  <input type="date" id="bookingDate" onchange="onBookingDateChange()" required />
+                </div>
+                <div class="form-group">
+                  <label for="bookingTime">Available Time Slots <span class="req">*</span></label>
+                  <select id="bookingTime" onchange="updateSummaryDisplay()" required></select>
+                </div>
+              </div>
+              <p id="slotAvailabilityNote" class="slot-note"></p>
+            </div>
+
+            <div class="cancellation-policy-box">
+              <strong>Cancellation Policy:</strong> If the client cancels an appointment, a <strong id="bookingModalCancelFee">₱500</strong> cancellation fee applies. If Dr. Ardeen Oida cancels the appointment, there is no cancellation fee.
+            </div>
+          </form>
+        </div>
+
+        <aside class="booking-summary-column">
+          <div class="summary-card">
+            <div class="summary-header-row">
+              <h3>Booking details</h3>
+              <span class="badge-mauve" id="summaryBadge">CONSULTATION</span>
+            </div>
+
+            <div class="summary-block">
+              <div class="summary-label-row">
+                <span class="summary-label">Service(s)</span>
+                <button type="button" class="edit-icon-btn" onclick="closeBookingModal()" title="Change service">
+                  Edit
+                </button>
+              </div>
+              <div class="summary-service-item">
+                <div style="flex: 1;">
+                  <div class="summary-service-name" id="summaryServiceName">Consultation</div>
+                  <div class="summary-service-sub" id="summaryServiceMeta">Consultation &bull; Est. 30 mins</div>
+                </div>
+                <div class="summary-service-price" id="summaryServicePrice">&#8369;500</div>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-block">
+              <div class="summary-label-row">
+                <span class="summary-label">Attending Dentist</span>
+              </div>
+              <div class="summary-value-bold">Dr. Ardeen Oida</div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-block">
+              <div class="summary-label-row">
+                <span class="summary-label">Date and time</span>
+              </div>
+              <div class="summary-value-bold" id="summaryDateTime">Select date &amp; time</div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-block">
+              <div class="summary-label">Billing &amp; Payment</div>
+              <div class="summary-total-row">
+                <span>Payment method</span>
+                <strong id="summaryPaymentMethod">Cash</strong>
+              </div>
+              <div class="summary-total-row">
+                <span>Estimated rate</span>
+                <strong id="summaryTotal">&#8369;500</strong>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" form="bookingForm" id="confirmBookingSubmitBtn" class="btn btn-primary btn-block">
+            BOOK APPOINTMENT
+          </button>
+          <button type="button" class="btn btn-neutral btn-block" style="margin-top: 8px;" onclick="closeBookingModal()">
+            Cancel
+          </button>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING CONFIRMATION SCREEN MODAL -->
+  <div id="bookingSuccessModal" class="modal-backdrop" aria-hidden="true">
+    <div class="confirmation-card">
+      <div class="confirmation-checkmark-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="30" height="30"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <h2 class="confirmation-title">Thank you for your booking!</h2>
+
+      <p class="confirmation-message" id="confirmationMessageText">
+        Hi Patient! Thank you for booking an appointment! Please wait for our clinic to confirm your schedule. You can track your appointment in your Patient Dashboard.
+      </p>
+
+      <div class="confirmation-details-box">
+        <div class="confirmation-detail-row">
+          <span>Reference ID</span>
+          <strong id="confRefId">APT-1003</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Patient Name</span>
+          <strong id="confPatientName">Patient Name</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Service</span>
+          <strong id="confServiceName">Consultation</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Attending Dentist</span>
+          <strong>Dr. Ardeen Oida</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Estimated Duration</span>
+          <strong id="confDuration">30 mins</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Schedule</span>
+          <strong id="confSchedule">Nov 27, 2026, 09:00 AM</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Payment Method</span>
+          <strong id="confPaymentMethod">Cash</strong>
+        </div>
+        <div class="confirmation-detail-row">
+          <span>Estimated Rate</span>
+          <strong id="confRate">&#8369;500</strong>
+        </div>
+      </div>
+
+      <div class="confirmation-actions">
+        <button type="button" class="btn btn-outline" onclick="closeConfirmationModal(); openPatientDashboard('appointments');">
+          View My Appointments
+        </button>
+        <button type="button" class="btn btn-primary" onclick="closeConfirmationModal()">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand-wrap">
+      <img src="images/aad-logo.jpg" alt="AAD Dental Clinic Logo" class="footer-logo-img" />
+      <span class="brand-sub">DENTAL CLINIC</span>
+    </div>
+    <p class="copyright">&copy; 2026 AAD Dental Clinic. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
